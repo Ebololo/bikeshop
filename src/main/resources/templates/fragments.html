@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="siteNav">
+    <a class="brand" th:href="@{/}">Bike Shop</a>
+    <a th:href="@{/}">Catalog</a>
+    <a th:href="@{/cart}">Cart (<span th:text="${cartCount}">0</span>)</a>
+    <a th:href="@{/rentals}">My rentals</a>
+    <span class="spacer"></span>
+    <a th:href="@{/admin/bikes}">Admin</a>
+</nav>
+
+<nav th:fragment="adminNav">
+    <a class="brand" th:href="@{/admin/bikes}">Bike Shop admin</a>
+    <a th:href="@{/admin/bikes}">Bikes</a>
+    <a th:href="@{/admin/rentals}">Rentals</a>
+    <a th:href="@{/admin/customers}">Customers</a>
+    <a th:href="@{/swagger-ui/index.html}" target="_blank">API docs</a>
+    <a th:href="@{/h2-console}" target="_blank">Database</a>
+    <span class="spacer"></span>
+    <a th:href="@{/}">View shop</a>
+    <form th:action="@{/admin/logout}" method="post"><button class="secondary" type="submit">Log out</button></form>
+</nav>
+
+<div th:fragment="messages">
+    <p class="msg ok" th:if="${message}" th:text="${message}"></p>
+    <p class="msg err" th:if="${error}" th:text="${error}"></p>
+</div>
+
+</body>
+</html>

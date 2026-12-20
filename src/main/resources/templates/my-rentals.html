@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My rentals | Bike Shop</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: siteNav}"></div>
+<main>
+    <h1>My rentals</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <form class="stack" method="get" th:action="@{/rentals}">
+        <label>Email used at checkout
+            <input type="email" name="email" th:value="${email}" required>
+        </label>
+        <button type="submit">Show my rentals</button>
+    </form>
+
+    <div th:if="${rentals != null}">
+        <p th:if="${#lists.isEmpty(rentals)}">No rentals found for this email.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(rentals)}">
+            <table>
+                <thead>
+                <tr><th>#</th><th>Bikes</th><th class="num">Hours</th><th class="num">Price</th>
+                    <th class="num">Deposit</th><th>Status</th><th>Created</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${rentals}">
+                    <td th:text="${r.id}">1</td>
+                    <td><span th:each="b, st : ${r.bikes}" th:text="${b.brand} + ${st.last ? '' : ', '}">Trek</span></td>
+                    <td class="num" th:text="${r.hours}">3</td>
+                    <td class="num" th:text="'$' + ${#numbers.formatDecimal(r.totalPrice, 1, 2)}">$48.00</td>
+                    <td class="num" th:text="'$' + ${#numbers.formatDecimal(r.totalDeposit, 1, 2)}">$190.00</td>
+                    <td><span th:class="'badge ' + ${r.status}" th:text="${r.status}">PENDING</span></td>
+                    <td th:text="${#temporals.format(r.createdAt, 'yyyy-MM-dd HH:mm')}">2026-12-17 10:00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

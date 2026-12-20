@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin login | Bike Shop</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav><a class="brand" th:href="@{/}">Bike Shop</a></nav>
+<main>
+    <h1>Admin login</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form class="stack" method="post" th:action="@{/admin/login}">
+        <label>Username
+            <input type="text" name="username" required autofocus>
+        </label>
+        <label>Password
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Log in</button>
+    </form>
+</main>
+</body>
+</html>

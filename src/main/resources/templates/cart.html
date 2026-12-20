@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cart | Bike Shop</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: siteNav}"></div>
+<main>
+    <h1>Your cart</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <p th:if="${#lists.isEmpty(bikes)}">
+        Your cart is empty. <a th:href="@{/}">Pick a bike to rent.</a>
+    </p>
+
+    <div th:unless="${#lists.isEmpty(bikes)}">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>Bike</th><th>Type</th><th class="num">Per hour</th><th class="num">Deposit</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="b : ${bikes}">
+                    <td th:text="${b.brand}">Trek</td>
+                    <td th:text="${b.bikeType.displayName}">Mountain bike</td>
+                    <td class="num" th:text="'$' + ${#numbers.formatDecimal(b.hourlyRate, 1, 2)}">$8.00</td>
+                    <td class="num" th:text="'$' + ${#numbers.formatDecimal(b.deposit, 1, 2)}">$170.00</td>
+                    <td>
+                        <form class="inline" method="post" th:action="@{/cart/remove/{id}(id=${b.id})}">
+                            <button class="secondary" type="submit">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="summary">
+            All bikes together: <strong th:text="'$' + ${#numbers.formatDecimal(hourlyTotal, 1, 2)} + ' per hour'">$16.00 per hour</strong>,
+            deposit <strong th:text="'$' + ${#numbers.formatDecimal(depositTotal, 1, 2)}">$190.00</strong>.
+        </p>
+
+        <form class="stack" method="post" th:action="@{/cart/checkout}">
+            <label>Your name
+                <input type="text" name="name" required maxlength="100">
+            </label>
+            <label>Email
+                <input type="email" name="email" required maxlength="150">
+            </label>
+            <label>Rental time (hours)
+                <input type="number" name="hours" value="3" min="1" th:max="${maxHours}" required>
+            </label>
+            <button type="submit">Place rental request</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bike | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: adminNav}"></div>
+<main>
+    <h1 th:text="${bike.id == null} ? 'Add bike' : 'Edit bike'">Add bike</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <form class="stack" method="post" th:action="@{/admin/bikes/save}" th:object="${bike}">
+        <input type="hidden" th:field="*{id}">
+        <label>Brand
+            <input type="text" th:field="*{brand}" required maxlength="100">
+        </label>
+        <label>Type
+            <select th:field="*{bikeType}" required>
+                <option th:each="t : ${types}" th:value="${t}" th:text="${t.displayName}"></option>
+            </select>
+        </label>
+        <label>Price ($)
+            <input type="number" th:field="*{price}" step="0.01" min="0" required>
+        </label>
+        <label>Gears
+            <input type="number" th:field="*{gears}" min="1" required>
+        </label>
+        <label>Quantity in stock
+            <input type="number" th:field="*{quantity}" min="0" required>
+        </label>
+        <label>Rent per hour ($, leave 0 for sale-only bikes)
+            <input type="number" th:field="*{hourlyRate}" step="0.01" min="0" required>
+        </label>
+        <button type="submit">Save bike</button>
+        <a class="btn secondary" th:href="@{/admin/bikes}">Cancel</a>
+    </form>
+</main>
+</body>
+</html>

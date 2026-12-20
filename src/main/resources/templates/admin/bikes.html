@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bikes | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: adminNav}"></div>
+<main>
+    <h1>Bikes</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <p><a class="btn" th:href="@{/admin/bikes/new}">Add bike</a></p>
+
+    <p th:if="${#lists.isEmpty(bikes)}">No bikes yet. Add the first one.</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(bikes)}">
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Brand</th><th>Type</th><th class="num">Gears</th><th class="num">Price</th>
+                <th class="num">Stock</th><th class="num">Per hour</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="b : ${bikes}">
+                <td th:text="${b.id}">1</td>
+                <td th:text="${b.brand}">Trek</td>
+                <td th:text="${b.bikeType.displayName}">Mountain bike</td>
+                <td class="num" th:text="${b.gears}">21</td>
+                <td class="num" th:text="'$' + ${#numbers.formatDecimal(b.price, 1, 2)}">$850.00</td>
+                <td class="num" th:text="${b.quantity}">4</td>
+                <td class="num" th:text="${b.rentable} ? '$' + ${#numbers.formatDecimal(b.hourlyRate, 1, 2)} : '-'">$8.00</td>
+                <td>
+                    <a class="btn secondary" th:href="@{/admin/bikes/edit/{id}(id=${b.id})}">Edit</a>
+                    <form class="inline" method="post" th:action="@{/admin/bikes/delete/{id}(id=${b.id})}"
+                          onsubmit="return confirm('Delete this bike?');">
+                        <button class="danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+/* Minimal shop theme: white page, black text, hairlines, one accent */
+:root {
+  --ink: #111;
+  --muted: #6b6b6b;
+  --line: #e5e5e5;
+  --paper: #fff;
+  --accent: #1d5c46;
+  --danger: #a3261d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+a { color: inherit; }
+
+/* navigation */
+nav {
+  display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap;
+  max-width: 1040px; margin: 0 auto; padding: 1.4rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+nav a { text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--ink); }
+nav .brand { color: var(--ink); font-weight: 600; font-size: 1.1rem; letter-spacing: -.01em; margin-right: .5rem; }
+nav .spacer { flex: 1; }
+nav form { margin: 0; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+h1 { margin: 0 0 2rem; font-size: 2rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+p { max-width: 62ch; }
+
+/* buttons */
+button, .btn {
+  display: inline-block; padding: .55rem 1.1rem;
+  border: 1px solid var(--ink); border-radius: 2px;
+  background: var(--ink); color: #fff;
+  font: inherit; font-size: .95rem; text-decoration: none; cursor: pointer;
+}
+button:hover, .btn:hover { background: #000; border-color: #000; }
+button.secondary, .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+button.secondary:hover, .btn.secondary:hover { border-color: var(--ink); }
+button.danger { background: transparent; color: var(--danger); border-color: var(--line); }
+button.danger:hover { border-color: var(--danger); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* messages */
+.msg { margin: 0 0 1.75rem; padding: .7rem 0 .7rem 1rem; border-left: 3px solid var(--accent); }
+.msg.err { border-left-color: var(--danger); }
+
+/* catalog grid */
+.filter { margin-bottom: 2rem; color: var(--muted); }
+.filter select { margin-left: .5rem; padding: .3rem .4rem; font: inherit; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 2rem; }
+.item { padding: 1.5rem 0 1.75rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.item .kind { margin: 0; color: var(--muted); font-size: .9rem; }
+.item h2 { margin: .15rem 0 .5rem; font-size: 1.35rem; font-weight: 500; letter-spacing: -.01em; }
+.item .price { margin: 0 0 .75rem; font-size: 1.15rem; }
+.item .meta { margin: 0; color: var(--muted); font-size: .9rem; }
+.item .action { margin-top: 1.1rem; }
+
+/* tables (cart, rentals, admin) */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .85rem .75rem .85rem 0; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: .9rem; }
+.num { text-align: right; white-space: nowrap; padding-right: 0; padding-left: .75rem; }
+.summary { margin: 1.5rem 0 2rem; }
+
+/* forms */
+form.stack { max-width: 400px; margin-top: 1.5rem; }
+form.stack label { display: block; margin-bottom: 1.1rem; color: var(--muted); font-size: .9rem; }
+form.stack input, form.stack select {
+  display: block; width: 100%; margin-top: .3rem; padding: .5rem 0;
+  font: inherit; font-size: 1rem; color: var(--ink); background: transparent;
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+}
+form.stack input:focus, form.stack select:focus { outline: none; border-bottom-color: var(--ink); }
+form.stack button { margin-right: .5rem; }
+.inline { display: inline; margin: 0; }
+
+/* status */
+.badge { display: inline-block; padding: 0 .55rem; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; }
+.badge.APPROVED { border-color: var(--accent); color: var(--accent); }
+.badge.CANCELLED { color: var(--muted); }
+.muted { color: var(--muted); }
+
+@media (max-width: 560px) {
+  nav { gap: 1rem; padding: 1rem; }
+  main { padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.6rem; }
+}
