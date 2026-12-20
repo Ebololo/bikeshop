@@ -4,6 +4,8 @@ Spring Boot web application for a bike shop. Customers browse bikes, fill a cart
 Admins manage bikes, approve or cancel rentals and see customers.
 Domain taken from SIW1 (Bike, Mountainbike, Roadbike, Kidsbike, Fixedbike).
 
+Github: https://github.com/Ebololo/bikeshop
+
 **Stack:** Java 17, Spring Boot 3.3, Spring JDBC (`JdbcTemplate`), H2 database, Thymeleaf, springdoc (Swagger UI).
 
 ## Run
